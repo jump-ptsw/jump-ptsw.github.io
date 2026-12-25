@@ -1,0 +1,581 @@
+WEBVTT
+
+3
+00:00:15.905 --> 00:00:17.665
+With the expansion of AI, electric
+
+4
+00:00:17.665 --> 00:00:19.585
+vehicles and autonomous robotics, the
+
+5
+00:00:19.585 --> 00:00:21.425
+self-driving car industry has seen rapid
+
+6
+00:00:21.425 --> 00:00:23.225
+growth and continues to develop towards
+
+7
+00:00:23.225 --> 00:00:24.585
+higher levels of automation.
+
+8
+00:00:25.065 --> 00:00:26.825
+We've also seen robots integrated into
+
+9
+00:00:26.825 --> 00:00:28.905
+other industries including warehousing,
+
+10
+00:00:29.025 --> 00:00:30.745
+manufacturing, healthcare and
+
+11
+00:00:30.745 --> 00:00:31.465
+agriculture.
+
+12
+00:00:31.825 --> 00:00:33.585
+Many of these implementations involve
+
+13
+00:00:33.585 --> 00:00:35.625
+repetitive, labor-intensive roles and
+
+14
+00:00:35.625 --> 00:00:37.025
+high precision operations.
+
+15
+00:00:37.305 --> 00:00:38.785
+This widespread use highlights the
+
+16
+00:00:38.785 --> 00:00:41.065
+importance of innovation in robotics to
+
+17
+00:00:41.065 --> 00:00:43.105
+ensure the reliability, safety and
+
+18
+00:00:43.105 --> 00:00:44.745
+efficiency in task performance.
+
+19
+00:00:45.225 --> 00:00:46.585
+To develop our understanding of
+
+20
+00:00:46.585 --> 00:00:48.505
+robotics, we were tasked with designing a
+
+21
+00:00:48.505 --> 00:00:50.785
+prototype rover with autonomous task
+
+22
+00:00:50.785 --> 00:00:51.625
+capabilities.
+
+23
+00:00:51.945 --> 00:00:53.865
+Specifically, the goal was to navigate a
+
+24
+00:00:53.865 --> 00:00:55.825
+walled maze with a checkered surface to
+
+25
+00:00:55.825 --> 00:00:58.105
+find and deliver a randomly placed small
+
+26
+00:00:58.105 --> 00:00:58.545
+load.
+
+27
+00:00:59.065 --> 00:01:00.745
+To accomplish this, the rover needed to
+
+28
+00:01:00.745 --> 00:01:02.745
+achieve localization when randomly placed
+
+29
+00:01:02.745 --> 00:01:03.385
+in the maze,
+
+30
+00:01:03.665 --> 00:01:05.265
+obstacle avoidance through drive and turn
+
+31
+00:01:05.265 --> 00:01:05.825
+movements,
+
+32
+00:01:06.185 --> 00:01:07.865
+navigation towards the loading zone,
+
+33
+00:01:08.225 --> 00:01:09.865
+a mechanism that could locate and pick up
+
+34
+00:01:09.865 --> 00:01:11.945
+a wooden block and delivery to place the
+
+35
+00:01:11.945 --> 00:01:13.665
+block at the specified drop off zone.
+
+36
+00:01:14.305 --> 00:01:16.305
+Constraints included an overall weight of
+
+37
+00:01:16.305 --> 00:01:18.545
+less than 5 pounds, size limitations to
+
+38
+00:01:18.545 --> 00:01:19.505
+fit within the maze,
+
+39
+00:01:19.825 --> 00:01:21.545
+successful performance of all tasks
+
+40
+00:01:21.545 --> 00:01:23.745
+within 5 minutes and a final build cost
+
+41
+00:01:23.745 --> 00:01:24.905
+within $400.
+
+42
+00:01:25.705 --> 00:01:27.265
+These design considerations model the
+
+43
+00:01:27.265 --> 00:01:29.505
+requirements seen in commercial robotics
+
+44
+00:01:29.665 --> 00:01:31.225
+and allowed us to gain insight into
+
+45
+00:01:31.225 --> 00:01:33.665
+designing for reliability and modularity,
+
+46
+00:01:33.945 --> 00:01:35.585
+as well as the prototyping and iteration
+
+47
+00:01:35.585 --> 00:01:37.545
+process involved in the development of
+
+48
+00:01:37.545 --> 00:01:38.545
+automated systems.
+
+49
+00:03:04.777 --> 00:03:06.977
+For milestone 1, we had to move 20 tiles
+
+50
+00:03:06.977 --> 00:03:07.857
+without hitting the walls.
+
+51
+00:03:08.617 --> 00:03:09.857
+Instead of sending long Bluetooth
+
+52
+00:03:09.857 --> 00:03:11.457
+commands like we did in the simulator.
+
+53
+00:03:11.777 --> 00:03:13.297
+We used the Dabble app and mapped the
+
+54
+00:03:13.297 --> 00:03:14.737
+game pad buttons to the rover's
+
+55
+00:03:14.737 --> 00:03:15.337
+movements,
+
+56
+00:03:15.657 --> 00:03:17.177
+which made it really easy to control.
+
+57
+00:03:17.937 --> 00:03:19.417
+We finished the required distance in under
+
+58
+00:03:19.417 --> 00:03:21.257
+a minute, which built a good foundation
+
+59
+00:03:21.257 --> 00:03:22.857
+for our speed and later milestones.
+
+60
+00:03:24.417 --> 00:03:26.377
+Milestone 2 was the same idea with Dabble,
+
+61
+00:03:26.497 --> 00:03:27.377
+but now with the gripper.
+
+62
+00:03:28.097 --> 00:03:29.857
+With a direct line of sight, it was easy
+
+63
+00:03:29.857 --> 00:03:30.897
+to drive up to the block.
+
+64
+00:03:31.897 --> 00:03:33.777
+However, one problem we ran into was
+
+65
+00:03:33.777 --> 00:03:35.217
+the mini servo used for the gripping
+
+66
+00:03:35.217 --> 00:03:35.777
+mechanism.
+
+67
+00:03:36.417 --> 00:03:38.417
+Because of our design, it could easily
+
+68
+00:03:38.417 --> 00:03:39.697
+over grip and burn itself out.
+
+69
+00:03:40.337 --> 00:03:41.937
+So, on milestone day, we had to operate it
+
+70
+00:03:41.937 --> 00:03:42.577
+very carefully.
+
+71
+00:03:44.457 --> 00:03:45.937
+Milestone 3 is where things got much
+
+72
+00:03:45.937 --> 00:03:46.257
+harder.
+
+73
+00:03:46.777 --> 00:03:48.537
+Our particle filter wasn't consistent in
+
+74
+00:03:48.537 --> 00:03:48.937
+testing.
+
+75
+00:03:49.457 --> 00:03:51.297
+The lock kept dropping in some edge cases
+
+76
+00:03:51.297 --> 00:03:52.977
+and it took long time to re-localize.
+
+77
+00:03:53.937 --> 00:03:55.537
+So, for the first few trials, we drove
+
+78
+00:03:55.537 --> 00:03:56.497
+without line of sight,
+
+79
+00:03:56.857 --> 00:03:58.417
+using the sensor data and the particle
+
+80
+00:03:58.417 --> 00:04:00.177
+filter to judge where the rover was.
+
+81
+00:04:01.057 --> 00:04:03.057
+In our third manual trial, we confidently
+
+82
+00:04:03.057 --> 00:04:04.417
+drove through the entire maze.
+
+83
+00:04:04.977 --> 00:04:06.697
+Grab the block and dropped it in the zone
+
+84
+00:04:06.697 --> 00:04:07.657
+in around 2 minutes.
+
+85
+00:04:09.137 --> 00:04:10.857
+For the last trial, we also attempted the
+
+86
+00:04:10.857 --> 00:04:11.617
+autonomous run.
+
+87
+00:04:12.337 --> 00:04:14.137
+Unfortunately, because of the mini servo
+
+88
+00:04:14.137 --> 00:04:15.377
+issue from milestone 2,
+
+89
+00:04:15.737 --> 00:04:17.297
+we had to do the block sensing and grip
+
+90
+00:04:17.297 --> 00:04:17.857
+it manually.
+
+91
+00:04:18.497 --> 00:04:20.337
+We also had to step in once to adjust the
+
+92
+00:04:20.337 --> 00:04:21.137
+rover's position.
+
+93
+00:04:21.777 --> 00:04:23.617
+But once it was localized, it was able to
+
+94
+00:04:23.617 --> 00:04:24.977
+complete the navigation task
+
+95
+00:04:24.977 --> 00:04:27.137
+automatically, earning us a bonus mark.
+
+96
+00:04:27.273 --> 00:04:29.563
+Looking back, our biggest win was keeping
+
+97
+00:04:29.563 --> 00:04:31.454
+motion simple. Instead of continuous
+
+98
+00:04:31.454 --> 00:04:33.236
+driving, the rover makes one move at a
+
+99
+00:04:33.236 --> 00:04:35.309
+time, either a turn or a straight drive,
+
+100
+00:04:35.527 --> 00:04:37.018
+then stops and reads its sensors.
+
+101
+00:04:37.273 --> 00:04:39.163
+Combined with the gyro, this gave us very
+
+102
+00:04:39.163 --> 00:04:40.873
+repeatable movement. Our only wall
+
+103
+00:04:40.873 --> 00:04:42.691
+contact across all the trials came during
+
+104
+00:04:42.691 --> 00:04:43.491
+the autonomous run.
+
+105
+00:04:45.600 --> 00:04:46.982
+Our localization went through five
+
+106
+00:04:46.982 --> 00:04:48.763
+versions. At one point, we layered
+
+107
+00:04:48.763 --> 00:04:50.327
+hard-coded wall matching on top of the
+
+108
+00:04:50.327 --> 00:04:52.000
+particle filter, thinking it would help.
+
+109
+00:04:52.327 --> 00:04:53.527
+It actually made things worse.
+
+110
+00:04:53.818 --> 00:04:55.418
+The rover snapped between similar looking
+
+111
+00:04:55.418 --> 00:04:57.163
+cells and got stuck in movement loops.
+
+112
+00:04:57.600 --> 00:04:59.273
+What finally worked was a pure particle
+
+113
+00:04:59.273 --> 00:05:01.018
+filter with every sensor position
+
+114
+00:05:01.018 --> 00:05:03.200
+measured exactly and the simulated sonar
+
+115
+00:05:03.200 --> 00:05:05.636
+range capped at 65 cm to match the real
+
+116
+00:05:05.636 --> 00:05:06.218
+sensors.
+
+117
+00:05:07.854 --> 00:05:09.600
+With localization working, the limits
+
+118
+00:05:09.600 --> 00:05:11.309
+were now in the hardware. First block
+
+119
+00:05:11.309 --> 00:05:11.782
+sensing.
+
+120
+00:05:12.218 --> 00:05:13.891
+Our time of flight sensor sat so low that
+
+121
+00:05:13.891 --> 00:05:15.236
+part of its beam hit the floor.
+
+122
+00:05:15.636 --> 00:05:17.418
+Even with a second sensor as a reference,
+
+123
+00:05:17.454 --> 00:05:18.582
+it only improved slightly.
+
+124
+00:05:18.982 --> 00:05:20.291
+A better fix would be a sensor with an
+
+125
+00:05:20.291 --> 00:05:23.018
+adjustable narrower beam. like the VL53
+
+126
+00:05:23.018 --> 00:05:25.309
+L1X tilted slightly upward so it never
+
+127
+00:05:25.309 --> 00:05:26.036
+sees the floor.
+
+128
+00:05:26.400 --> 00:05:27.673
+Secondly, the drivetrain.
+
+129
+00:05:28.036 --> 00:05:29.745
+Once the sensors and grippers were added,
+
+130
+00:05:29.782 --> 00:05:31.527
+the extra weight made short move sluggish
+
+131
+00:05:31.527 --> 00:05:32.654
+and turned slightly off.
+
+132
+00:05:33.127 --> 00:05:34.982
+Retuning the PID on the final build would
+
+133
+00:05:34.982 --> 00:05:35.345
+help.
+
+134
+00:05:35.673 --> 00:05:36.691
+Thirdly, wiring.
+
+135
+00:05:37.091 --> 00:05:38.945
+It ran messily between all three levels
+
+136
+00:05:39.018 --> 00:05:40.400
+so we couldn't take the rover apart to
+
+137
+00:05:40.400 --> 00:05:41.054
+fix things.
+
+138
+00:05:41.345 --> 00:05:42.800
+A planned harness with connectors would
+
+139
+00:05:42.800 --> 00:05:43.782
+have solved this easily.
+
+140
+00:05:45.636 --> 00:05:47.236
+If we had to do this project all over
+
+141
+00:05:47.236 --> 00:05:49.054
+again, we test every sensor on the real
+
+142
+00:05:49.091 --> 00:05:50.800
+rover in the first few weeks, tune the
+
+143
+00:05:50.800 --> 00:05:52.363
+motors at the rover's final weight,
+
+144
+00:05:52.618 --> 00:05:54.363
+start the block pickup work as early as
+
+145
+00:05:54.363 --> 00:05:56.618
+localization and use version control from
+
+146
+00:05:56.618 --> 00:05:58.218
+day one, changing only one thing at a
+
+147
+00:05:58.218 --> 00:05:58.618
+time.

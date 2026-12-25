@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jump Pratumsuwan</title>
+<meta name="claude:search" content="One-page personal portfolio of Jump Pratumsuwan, a mechanical engineering student working in robotics and embedded systems and co-founder of OpenFlow. Black and navy with white light: backlit section tabs, a rover lighting its way through a maze, projects, a work timeline that lights up as you scroll, and an archive that opens row by row. Resume and contact links.">
+<meta name="description" content="Jump Pratumsuwan, mechanical engineering student at the University of Toronto and co-founder of OpenFlow, working in robotics, embedded systems and mechatronics.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1a3e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('look');if(t)document.documentElement.dataset.look=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Sections">
+  <div class="tabs">
+    <i class="lamp" aria-hidden="true"></i>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#archive">Archive</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <h1 translate="no">Jump Pratumsuwan</h1>
+    <div class="intro">
+      <div>
+        <p class="lede">I try new things and see them through.</p>
+        <p class="who">Mechanical engineering student passionate about robotics and embedded systems, co-founder of OpenFlow</p>
+      </div>
+      <p class="links">
+        <a href="resume.pdf" data-resume>Resume</a>
+        <a href="https://github.com/jump-ptsw">GitHub</a>
+        <a href="https://www.linkedin.com/in/jump-ptsw">LinkedIn</a>
+      </p>
+    </div>
+    <figure class="demo">
+      <canvas id="maze" role="img" aria-label="A simulated rover lighting its way through a maze. Scattered dots, its guesses about where it is, collapse onto the rover as it measures the walls."></canvas>
+      <figcaption>
+        <span id="status" aria-live="polite">A lost rover working out where it is.</span>
+        <button id="again" type="button">Stop</button>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="about" aria-labelledby="h-about">
+  <div class="wrap about">
+    <h2 id="h-about">About</h2>
+    <div>
+      <p>I’m a final-year mechanical engineering student at the University of Toronto, with a minor in robotics and mechatronics. Most of my projects sit where the mechanical design, the wiring and the code have to work together: a rover that locates itself in a maze, a drone I wired and tuned, and a model that decides when an Arctic wind turbine should melt the ice off its blades.</p>
+      <p>I’ve spent a summer on warehouse robots at Honda in Bangkok and a full year at Arcadis in Toronto, designing mechanical systems for a Honda plant. Since November I’ve also been building OpenFlow, a startup for Thai businesses, with two co-founders. I grew up in Bangkok and work in both English and Thai.</p>
+      <p>I graduate in June 2027 and I’m looking for robotics, embedded and mechatronics roles in Canada and the US.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" aria-labelledby="h-projects">
+  <div class="wrap">
+  <h2 id="h-projects">Projects</h2>
+
+  <!-- Each picture appears by itself once a file with that name is in /media. -->
+
+  <article class="project">
+    <div class="pics">
+    <figure class="gallery tall rover" aria-label="Rover photos and videos">
+      <div class="strip" tabindex="0">
+        <div class="slide"><div class="media"><img src="media/rover-bench.webp" width="1680" height="1200" alt="The finished rover on the checkered maze floor beside a wooden block: three decks, six ultrasonic sensors, omni wheels and a gripper" loading="lazy"></div><p>The finished rover in the maze, with the block it collects.</p></div>
+        <div class="slide"><div class="media"><video src="media/rover-run.mp4" poster="media/rover-run.webp" width="1600" height="900" controls muted playsinline preload="none" aria-label="Rover driving the maze next to its live map"></video></div><p>A full trial beside the live map on our laptop, played at twice the speed. The timer shows real time. We steered this one from the map, without watching the rover.</p></div>
+        <div class="slide"><div class="media"><img src="media/rover-model.webp" width="1680" height="1200" alt="CAD model of the rover from the front and the back: three decks, omni wheels, batteries, gripper and sensors" loading="lazy"></div><p>The full CAD model, from the front (left) and the back (right).</p></div>
+        <div class="slide"><div class="media"><img src="media/rover-drive.webp" width="1680" height="1200" alt="CAD views of the see-through front with the gripper gears, and of the underside with three motors and omni wheels" loading="lazy"></div><p>Left: the gears that open the gripper. Right: three motors and omni wheels, seen from below.</p></div>
+        <div class="slide"><div class="media"><img src="media/rover-deck.webp" width="1564" height="1162" alt="CAD model of the sensor deck: six ultrasonic sensors around an Arduino Mega, with the Bluetooth module and gyroscope on a tower" loading="lazy"></div><p>The sensor deck: six ultrasonic sensors around the Arduino.</p></div>
+        <div class="slide"><div class="media"><img src="media/rover-layout.webp" width="1680" height="1200" alt="Rover from above with its measured dimensions" loading="lazy"></div><p>The measured outline the filter uses to rule out impossible positions.</p></div>
+        <div class="slide"><div class="media"><img src="media/rover-jump.webp" width="1100" height="733" alt="Jump holding up the rover in the lab" loading="lazy"></div><p>Me with the rover, for scale.</p></div>
+      </div>
+    </figure>
+    <figure class="film">
+      <div class="media"><video src="media/rover-team.mp4" poster="media/rover-team.webp" width="1280" height="720" controls playsinline preload="none" aria-label="Team video about the rover"><track kind="captions" src="media/rover-team.vtt" srclang="en" label="English"></video></div>
+      <figcaption>Our team video: how we built it, what failed and what we’d change. 6 minutes.</figcaption>
+    </figure>
+    </div>
+    <div>
+    <div class="top"><h3 id="rover">Omni-wheel maze rover</h3><p class="when">Sept to Dec 2026</p></div>
+    <p>A three-wheeled rover that is dropped at an unknown spot in a maze, works out where it is, then collects a block and delivers it. Built in a team of four. I shared the electronics, wiring and software with one teammate.</p>
+    <dl class="facts">
+      <div><dt>Fastest full run</dt><dd>2&nbsp;min 15&nbsp;s</dd></div>
+      <div><dt>Side clearance</dt><dd>~3&nbsp;cm</dd></div>
+      <div><dt>Project grade</dt><dd>93.7%</dd></div>
+    </dl>
+    <ul>
+      <li>The rover localizes on its own, using a 6,000-particle filter fed by six ultrasonic sensors, wheel encoders and a gyroscope. A* then plans the route.</li>
+      <li>We steered the block pickup and delivery by hand from sensor readings alone, with no line of sight to the rover.</li>
+      <li>Our team scored 95.4%, 92.1% and 100% on the three milestones, and earned bonus marks for attempting full automation.</li>
+    </ul>
+    <h4>Five tries to find itself</h4>
+    <p>Getting the rover to know where it was took most of the term, and two of our fixes made it worse.</p>
+    <ol class="tries">
+      <li><b>Hybrid filter.</b> Mixed a particle filter with fixed wall patterns. It often settled on the wrong spot.</li>
+      <li><b>One move at a time.</b> Turned by gyroscope and read the sensors only when still. Now it repeated reliably.</li>
+      <li><b>More sensors.</b> Added floor sensors and a magnetometer. Both gave bad readings, so we took them out.</li>
+      <li><b>Hard-coded rules.</b> It jumped between lookalike cells and drove in loops. We went back to version two.</li>
+      <li><b>Pure particle filter.</b> Measured every sensor’s exact position and matched the simulation to the real sonar range. This one worked, and we used it in the final trials.</li>
+    </ol>
+    <p class="tags">Python, Arduino Mega, C++, PID control, A* search, Bluetooth</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <figure class="gallery tall">
+      <div class="strip" tabindex="0">
+        <div class="slide"><div class="media"><img src="media/deicing-flow.webp" width="1920" height="1280" alt="Diagram: wind speed and ice thickness feed four models, which with air temperature predict when ice comes off; an energy sum then decides to heat or wait" loading="lazy"></div><p>How our proposed system decides.</p></div>
+      </div>
+    </figure>
+    <div>
+    <div class="top"><h3 id="deicing">Smart de-icing for Arctic wind turbines</h3><p class="when">Sept 2026 to present</p></div>
+    <p>Ice on a wind turbine costs power, but so does melting it. The turbine at U of T’s DREAM Lab turns its heaters on whenever it detects ice. Our team of four is designing a system that first works out whether heating will pay off. I work on the machine learning side.</p>
+    <p>Our proposed design uses <b>four Gaussian process regression models</b>. Each one learns from CFD runs and predicts one thing from wind speed and ice thickness:</p>
+    <dl class="areas">
+      <div><dt>Rotor power</dt><dd>How much power the turbine makes, with and without ice.</dd></div>
+      <div><dt>Ice load</dt><dd>How hard spin and wind try to pull the ice off.</dd></div>
+      <div><dt>Heat rise</dt><dd>How warm the ice gets where it meets the blade.</dd></div>
+      <div><dt>Heating speed</dt><dd>How quickly it gets there.</dd></div>
+    </dl>
+    <ul>
+      <li><b>From models to decision:</b> with the air temperature added, the predictions show when the ice will shed. An energy equation then adds up a 10-minute window and says to heat only if that gains more than it uses.</li>
+      <li><b>Why Gaussian processes:</b> they suit small datasets, and we only plan about 30 CFD runs: 12 for airflow and 18 for heating. We’ll check them against a simpler quadratic fit before settling.</li>
+      <li><b>Why not let a model decide:</b> we compared this with a second pipeline, where a support vector machine learns when to heat. Ours needs less data, and each decision can be traced back to the physics.</li>
+      <li><b>Where it stands:</b> both pipelines have been tested on data from a simple physics model. Next come the real CFD runs, set in the conditions of Cambridge Bay, Nunavut.</li>
+    </ul>
+    <p class="tags">Python, Gaussian process regression, support vector machines, ANSYS CFD</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <figure class="gallery tall">
+      <div class="strip" tabindex="0">
+        <div class="slide"><div class="media"><img src="media/drone.webp" width="1233" height="871" alt="Quadcopter with an action camera on the front" loading="lazy"></div><p>The finished drone, with an action camera on the front.</p></div>
+      </div>
+    </figure>
+    <div>
+    <div class="top"><h3 id="quadcopter">STM32 quadcopter</h3><p class="when">Jan to June 2026</p></div>
+    <p>A quadcopter built around an STM32F405 flight controller, from soldering and power distribution through to flight tuning.</p>
+    <ul>
+      <li>Connected four brushless motors, speed controllers and an IMU over DShot, UART and SPI.</li>
+      <li>Set up Betaflight and tuned the PID gains at a 4&nbsp;kHz loop rate, holding a hover within 2&nbsp;m over 60 seconds.</li>
+      <li>Next goals: GPS waypoints, obstacle detection and carrying a 500&nbsp;g payload.</li>
+    </ul>
+    <p class="tags">STM32, Betaflight, PID tuning, DShot, SPI, UART, soldering</p>
+    </div>
+  </article>
+
+  <p class="all"><a class="more" href="#archive">See the full project archive</a></p>
+  </div>
+</section>
+
+<section id="experience" aria-labelledby="h-exp">
+  <div class="wrap">
+  <h2 id="h-exp">Experience</h2>
+  <div class="exp">
+
+    <!-- Timeline. Positions are months since Sept 2022, as a share of 58 months. -->
+    <div class="rail">
+    <ol>
+      <li class="lamp" aria-hidden="true"></li>
+      <li><a href="#openflow"><b>OpenFlow</b><span>Nov 2026 to now</span><i class="track"><i class="bar" style="left:86.2%;width:13.8%"></i></i></a></li>
+      <li><a href="#arcadis"><b>Arcadis</b><span>June 2025 to June 2026</span><i class="track"><i class="bar" style="left:56.9%;width:21.6%"></i></i></a></li>
+      <li><a href="#honda"><b>Honda</b><span>May to Aug 2024</span><i class="track"><i class="bar" style="left:34.5%;width:6.9%"></i></i></a></li>
+      <li><a href="#uoft"><b>University of Toronto</b><span>Sept 2022 to June 2027</span><i class="track"><i class="bar" style="left:0.0%;width:100.0%"></i></i></a></li>
+    </ol>
+    <div class="years" aria-hidden="true"><span style="left:6.9%">2023</span><span style="left:27.6%">2024</span><span style="left:48.3%">2025</span><span style="left:69.0%">2026</span><span style="left:89.7%">2027</span></div>
+    </div>
+
+    <div class="roles">
+  <article id="openflow">
+    <div class="top"><h3>Co-founder, OpenFlow</h3><p class="when">Nov 2026 to present, Thailand and remote</p></div>
+    <p>An AI assistant for small and medium businesses in Thailand, starting with the orders they receive through LINE. I’m building it with two co-founders.</p>
+    <p>I oversee the core code and logic of our AI agents. We’re building them across five areas, with a person approving what matters, such as refunds and purchase orders:</p>
+    <dl class="areas">
+      <div><dt>Sales</dt><dd>Read customer messages, draft replies and quotations, turn orders into clean drafts, and follow up with customers who have gone quiet.</dd></div>
+      <div><dt>Customer support</dt><dd>Open a case for each problem, draft careful replies, and check returns and refunds against the shop’s policy.</dd></div>
+      <div><dt>Operations</dt><dd>Turn requests into tasks with due dates, and read photos, PDFs and emails into order sheets and records.</dd></div>
+      <div><dt>Stock</dt><dd>Warn when items run low, prepare purchase orders and check deliveries against them.</dd></div>
+      <div><dt>Finance</dt><dd>Prepare invoices and late-payment reminders, and match payments to records so mistakes show up.</dd></div>
+    </dl>
+    <ul>
+      <li>Engineer the prompts that set how each agent behaves, then test them on simulated customer conversations, trace failures back to the wording and revise before they reach a real shop.</li>
+      <li>Design the interface, internal dashboard and landing page, and work with the team on login pages, connector apps and linking the website to its domain.</li>
+      <li>Build slide decks, pitch live, meet clients in person and discuss pricing and deals alongside my co-founders.</li>
+    </ul>
+    <figure class="gallery" aria-label="OpenFlow screenshots">
+      <div class="strip" tabindex="0">
+        <div class="slide"><div class="media"><img src="media/openflow-hero.webp" width="1600" height="900" alt="OpenFlow landing page: AI agents for your business, beside a sample LINE message turned into a quotation" loading="lazy"></div><p>Our new landing page design, not live yet.</p></div>
+        <div class="slide"><div class="media"><img src="media/openflow-demo.webp" width="1600" height="900" alt="Interactive landing page demo where a low stock alert becomes a purchase order to approve" loading="lazy"></div><p>A demo visitors can try: a low stock alert becomes an order to approve.</p></div>
+        <div class="slide"><div class="media"><img src="media/openflow-login.webp" width="1600" height="900" alt="OpenFlow log in page with Google, Microsoft and email options" loading="lazy"></div><p>The matching log in page. Sign-in isn’t connected yet.</p></div>
+        <div class="slide"><div class="media"><img src="media/openflow-workflows.webp" width="1600" height="900" alt="OpenFlow workflows page listing sales, operations, finance and customer service" loading="lazy"></div><p>Workflows: choose how much the AI does in each part of the business.</p></div>
+        <div class="slide"><div class="media"><img src="media/openflow-approvals.webp" width="1600" height="900" alt="OpenFlow approvals page with cards to approve or decline" loading="lazy"></div><p>Approvals: a person checks messages, bills and orders before they go out.</p></div>
+        <div class="slide"><div class="media"><img src="media/openflow-inbox.webp" width="1600" height="900" alt="OpenFlow inbox combining LINE and email messages" loading="lazy"></div><p>Inbox: LINE and email in one place.</p></div>
+        <div class="slide"><div class="media"><img src="media/openflow-overview.webp" width="1600" height="900" alt="OpenFlow overview page with sales, tasks and schedule" loading="lazy"></div><p>Overview: the owner’s day at a glance.</p></div>
+      </div>
+    </figure>
+    <p class="tags">Prompt engineering, AI agents, workflow logic, testing and debugging, UX and UI design</p>
+    <p><a class="more" href="https://openflows.co">Visit openflows.co</a> <span class="when">The demo uses made-up data.</span></p>
+  </article>
+
+  <article id="arcadis">
+    <div class="top"><h3>Mechanical Engineering Intern, Arcadis</h3><p class="when">June 2025 to June 2026, Toronto</p></div>
+    <p>Mechanical systems for Honda’s next-generation manufacturing plant.</p>
+    <ul>
+      <li>Developed the full layout of a geothermal penthouse system, guided by a senior engineer, through three review cycles to Honda’s approval. It is the first borefield energy system at any Honda manufacturing facility.</li>
+      <li>Resolved more than 1,000 conflicts between disciplines while bringing HVAC, piping and drainage together in Revit.</li>
+      <li>Improved system efficiency by 12% through repeated load simulations.</li>
+      <li>Completed 12 hours of <a href="#certificates">Carrier University training</a> in HAP, the software behind those load simulations.</li>
+    </ul>
+    <figure class="gallery tall" aria-label="Arcadis sketch and certificates">
+      <div class="strip" tabindex="0">
+        <div class="slide"><div class="media"><img src="media/arcadis-sketch.webp" width="1920" height="1280" alt="Diagram: pipes in the ground feed a heat exchanger, heat pumps and buffer tanks, which send hot and chilled water to a building" loading="lazy"></div><p>A simplified sketch I made of how this type of system works. It isn’t a project drawing.</p></div>
+        <div class="slide"><div class="media"><img src="media/cert-hap-load.webp" width="1422" height="1069" alt="Carrier University certificate for Load Calculation for Commercial Buildings using HAP v6" loading="lazy" class="whole"></div><p>HAP training: load calculation for commercial buildings.</p></div>
+        <div class="slide"><div class="media"><img src="media/cert-hap-modeling.webp" width="1515" height="1095" alt="Carrier University certificate for Advanced Modeling Techniques for Commercial Buildings using HAP v6" loading="lazy" class="whole"></div><p>HAP training: advanced modelling for commercial buildings.</p></div>
+      </div>
+    </figure>
+    <p class="tags">Revit, AutoCAD, HAP</p>
+  </article>
+
+  <article id="honda">
+    <div class="top"><h3>Mechanical Design Engineer Intern, Honda</h3><p class="when">May to Aug 2024, Bangkok</p></div>
+    <p>Autonomous mobile robots for moving parts around a warehouse.</p>
+    <ul>
+      <li>Simulated the robots in SolidWorks and presented the results, with prototypes, to Honda’s board, which approved the project.</li>
+      <li>Co-managed the US$500K rollout. Parts delivery got 10% faster and labour cost fell 8.5%.</li>
+      <li>Helped train the robots’ obstacle detection model by collecting speed data and client constraints, and assisted the lead engineer on related tasks.</li>
+      <li>Designed and 3D printed LiDAR mounts and camera brackets.</li>
+    </ul>
+    <figure class="gallery tall" aria-label="Honda pictures">
+      <div class="strip" tabindex="0">
+        <div class="slide"><div class="media"><img src="media/honda-warehouse.webp" width="1280" height="720" alt="3D model of a warehouse floor with racks, workstations and red vehicles moving parts" loading="lazy"></div><p>The warehouse model used for the simulation. Vehicles are in red.</p></div>
+        <div class="slide"><div class="media"><img src="media/honda-team.webp" width="800" height="533" alt="Jump with three others at the Honda Trading reception desk" loading="lazy"></div><p>At the Honda Trading office in Bangkok.</p></div>
+      </div>
+    </figure>
+    <p class="tags">SolidWorks, motion simulation, training data, 3D printing and scanning</p>
+  </article>
+
+  <article id="uoft">
+    <div class="top"><h3>BASc in Mechanical Engineering, University of Toronto</h3><p class="when">Graduating June 2027</p></div>
+    <p>Minor in robotics and mechatronics. cGPA 3.85 out of 4.00, Dean’s Honour List six times, International Scholar Award (CA$100,000).</p>
+    <dl class="grades">
+      <div><dt>MIE346: Analog and digital electronics</dt><dd>97 <span>A+</span></dd></div>
+      <div><dt>MIE243: Mechanical engineering design</dt><dd>96 <span>A+</span></dd></div>
+      <div><dt>MIE231: Probability and statistics</dt><dd>94 <span>A+</span></dd></div>
+      <div><dt>MIE334: Numerical methods</dt><dd>94 <span>A+</span></dd></div>
+      <div><dt>MIE342: Circuits for mechanical systems</dt><dd>93 <span>A+</span></dd></div>
+      <div><dt>MIE311: Thermal energy conversion</dt><dd>93 <span>A+</span></dd></div>
+      <div><dt>MIE301: Kinematics and dynamics of machines</dt><dd>92 <span>A+</span></dd></div>
+      <div><dt>APS106: Fundamentals of computing (Python)</dt><dd>85 <span>A</span></dd></div>
+    </dl>
+    <p class="tags">Fourth-year courses: control systems, mechatronics, embedded systems, deep learning</p>
+  </article>
+
+  <p><a class="more" href="resume.pdf" data-resume>Read the full resume</a></p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="h-skills">
+  <div class="wrap">
+  <h2 id="h-skills">Skills</h2>
+  <dl class="skills">
+    <div><dt>Programming</dt><dd>Python, C++, C, MATLAB, JavaScript</dd></div>
+    <div><dt>Embedded and robotics</dt><dd>STM32, Arduino, Raspberry Pi, PID control, DShot, UART, SPI, Betaflight</dd></div>
+    <div><dt>Machine learning and simulation</dt><dd>PyTorch, ANSYS, SolidWorks Motion Study</dd></div>
+    <div><dt>AI agents and prompting</dt><dd>Prompt engineering, AI agent training and testing, workflow design, conversation simulation, debugging agent behaviour, human approval steps</dd></div>
+    <div><dt>CAD and fabrication</dt><dd>SolidWorks (CSWA certified), Fusion 360, Revit, AutoCAD, 3D printing and scanning, CNC, machining (licensed)</dd></div>
+    <div><dt>Entrepreneurship and business</dt><dd>Startup co-founding, business pitching, slide decks, client meetings, pricing and deal discussions, product strategy, UX and UI design</dd></div>
+  </dl>
+  <h3 id="certificates">Certificates</h3>
+  <ul class="certs">
+    <li><button type="button" aria-label="Enlarge the SolidWorks Associate (CSWA) certificate"><img src="media/cert-cswa.webp" width="1286" height="909" alt="SolidWorks Associate certificate in Mechanical Design, awarded to Thakorn Pratumsuwan" loading="lazy"></button><b>SolidWorks Associate (CSWA)</b><span>Mechanical Design, Dec 2023</span></li>
+    <li><button type="button" aria-label="Enlarge the HAP load calculation certificate"><img src="media/cert-hap-load.webp" width="1422" height="1069" alt="Carrier University certificate for Load Calculation for Commercial Buildings using HAP v6" loading="lazy"></button><b>HAP load calculation</b><span>Carrier University, Nov 2025</span></li>
+    <li><button type="button" aria-label="Enlarge the HAP advanced modelling certificate"><img src="media/cert-hap-modeling.webp" width="1515" height="1095" alt="Carrier University certificate for Advanced Modeling Techniques for Commercial Buildings using HAP v6" loading="lazy"></button><b>HAP advanced modelling</b><span>Carrier University, Nov 2025</span></li>
+  </ul>
+  <p class="also"><b>Fundamental Machining License</b><span>George Brown Polytechnic, Nov 2023</span></p>
+  </div>
+</section>
+
+<section id="archive" aria-labelledby="h-archive">
+  <div class="wrap">
+  <h2 id="h-archive">Full project archive</h2>
+  <!-- Every project, newest first. Copy one whole li to add another. -->
+  <ol class="archive">
+    <li><details>
+      <summary><span class="when">2026</span> <h3>Smart de-icing for Arctic wind turbines</h3> <span class="gist">Deciding when heating a turbine pays off</span></summary>
+      <div><p>A system that works out whether heating a turbine’s blades will gain more energy than it uses.</p><p><a class="more" href="#deicing">Read about the de-icing system</a></p></div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2026</span> <h3>Omni-wheel maze rover</h3> <span class="gist">Finds itself in a maze and delivers a block</span></summary>
+      <div><p>A three-wheeled rover that works out where it is in a maze, then collects and delivers a block.</p><p><a class="more" href="#rover">Read about the rover</a></p></div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2026</span> <h3>STM32 quadcopter</h3> <span class="gist">Built, wired and tuned from parts</span></summary>
+      <div><p>A quadcopter built around an STM32F405 flight controller, from soldering to flight tuning.</p><p><a class="more" href="#quadcopter">Read about the quadcopter</a></p></div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2025</span> <h3>Reusable coffee capsule life-cycle study</h3> <span class="gist">Life-cycle analysis of two capsules</span></summary>
+      <div>
+        <p>A consultant-style report comparing Nespresso’s disposable aluminum capsule with TerraPod, a reusable steel capsule our team of four designed. We looked at environmental, financial and social impact.</p>
+        <ul>
+          <li>TerraPod did better before manufacturing, but its heavier steel had a bigger impact in packaging, transport and disposal. We recommended keeping the original, against our own design.</li>
+          <li>I wrote the uncertainty analysis and the final recommendations. Switching to hydropower cut the CO₂ estimate by 32.5%, making the electricity source one of the biggest unknowns.</li>
+        </ul>
+        <figure class="gallery" aria-label="Coffee capsule figures">
+          <div class="strip" tabindex="0">
+            <div class="slide"><div class="media"><img src="media/capsule-impact.webp" width="746" height="446" alt="Bar chart of ten environmental impacts before manufacturing: TerraPod is lower than the original capsule wherever there is a visible bar" loading="lazy" class="fit"></div><p>Before manufacturing, TerraPod (green) had less impact than the original (orange). Each number is one type of impact, and 4 is carbon emissions. Small values are scaled up to be visible.</p></div>
+            <div class="slide"><div class="media"><img src="media/capsule-cycle.webp" width="1800" height="1106" alt="Life-cycle diagrams of both capsules, from raw materials to transport and disposal" loading="lazy" class="fit"></div><p>What we counted for each capsule, from raw materials to disposal.</p></div>
+            <div class="slide"><div class="media"><img src="media/capsule-power.webp" width="1920" height="1080" alt="Bar chart of estimated CO2: Swiss grid 100 percent, French grid 88 percent, hydropower 68 percent" loading="lazy"></div><p>From my uncertainty analysis, redrawn from the report’s totals.</p></div>
+          </div>
+        </figure>
+        <p class="tags">Life-cycle assessment, openLCA, financial analysis</p>
+      </div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2024</span> <h3>Streetcar pantograph redesign</h3> <span class="gist">75% more reach for 85% less torque</span></summary>
+      <div>
+        <p>A pantograph is the arm that carries power from the overhead wire to a streetcar. Our team of five redesigned the one on Toronto’s streetcars to hold better contact and wear less. I built the MATLAB models that compared the two designs.</p>
+        <ul>
+          <li>Reach went from 32.9 to 57.5&nbsp;cm, a 75% gain, using two symmetrical arms.</li>
+          <li>Peak input torque fell from 3,040 to 465&nbsp;N·m, an 85% cut.</li>
+          <li>The contact point moved 18% faster, so it can react sooner to uneven track.</li>
+          <li>A rolling copper-carbon contact in place of a sliding strip cut calculated friction by 80%.</li>
+        </ul>
+        <figure class="gallery" aria-label="Pantograph figures">
+          <div class="strip" tabindex="0">
+            <div class="slide"><div class="media"><img src="media/panto-model.webp" width="1500" height="796" alt="CAD model of the two-armed pantograph with link lengths" loading="lazy" class=fit></div><p>Our design, with two matching arms.</p></div>
+            <div class="slide"><div class="media"><img src="media/panto-drive.webp" width="1500" height="849" alt="Close-up of the motor-driven rack and pinion at the base" loading="lazy" class=fit></div><p>A motor-driven rack and pinion moves the arms.</p></div>
+            <div class="slide"><div class="media"><img src="media/panto-matlab.webp" width="1540" height="520" alt="MATLAB models of the current and improved linkages" loading="lazy" class=fit></div><p>My MATLAB models: the current arm and our redesign.</p></div>
+            <div class="slide"><div class="media"><img src="media/panto-torque.webp" width="1540" height="580" alt="Torque charts: the current design peaks near 3,040 newton metres, the redesign near 465" loading="lazy" class=fit></div><p>Input torque for the current arm (left) and ours (right). The scales differ.</p></div>
+          </div>
+        </figure>
+        <p class="tags">MATLAB, linkage and force analysis, SolidWorks</p>
+      </div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2023</span> <h3>Cartesian 3D printer</h3> <span class="gist">A fast hobby printer, fully designed</span></summary>
+      <div>
+        <p>A full design for a fast hobby printer, measured against the Bambu Lab X1C. I managed the team of four and designed the X axis, Z axis and print bed.</p>
+        <ul>
+          <li>Used two angled nozzles that print at once, after our four-nozzle layout left part of the bed out of reach.</li>
+          <li>Estimated build cost was about CA$1,002, against a CA$1,500 limit.</li>
+          <li>Checked the nozzle’s heat tolerance in SolidWorks and produced the drawings and bill of materials.</li>
+          <li>Final design grade: 90%.</li>
+        </ul>
+        <figure class="gallery" aria-label="3D printer pictures">
+          <div class="strip" tabindex="0">
+            <div class="slide"><div class="media"><img src="media/printer.webp" width="1280" height="720" alt="Render of the 3D printer" loading="lazy"></div><p>The full printer, rendered.</p></div>
+            <div class="slide"><div class="media"><img src="media/printer-drawing.webp" width="1053" height="746" alt="Assembly drawing of the printer with parts list" loading="lazy" class=fit></div><p>Full assembly drawing.</p></div>
+            <div class="slide"><div class="media"><img src="media/printer-bed.webp" width="1051" height="745" alt="Exploded drawing of the print bed" loading="lazy" class=fit></div><p>The print bed I designed.</p></div>
+          </div>
+        </figure>
+        <p class="tags">SolidWorks, thermal analysis, technical drawings</p>
+      </div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2023</span> <h3>Gondola to replace the Scarborough RT</h3> <span class="gist">A transit concept for a real client</span></summary>
+      <div>
+        <p>A concept for a cable-car line along Toronto’s closing Scarborough rail route, for the community group Our Greenway. I managed the team of six.</p>
+        <ul>
+          <li>Chose an electric gondola with detachable cabins for six to eight people, arriving every 9 to 10 seconds.</li>
+          <li>Modelled the cabin in SolidWorks and tested its aerodynamics, since recorded winds there reach 129&nbsp;km/h.</li>
+          <li>Worked on the route, stations, cable detachment, cost and materials.</li>
+          <li>Design grade: 90%, with the client’s approval.</li>
+        </ul>
+        <figure class="gallery" aria-label="Gondola pictures">
+          <div class="strip" tabindex="0">
+            <div class="slide"><div class="media"><img src="media/gondola-cabin.webp" width="537" height="480" alt="Render of the gondola cabin with dimensions" loading="lazy" class=fit></div><p>The cabin, modelled in SolidWorks.</p></div>
+            <div class="slide"><div class="media"><img src="media/gondola-system.webp" width="943" height="711" alt="Diagram of the proposed cable system" loading="lazy" class=fit></div><p>How the cable system works.</p></div>
+            <div class="slide"><div class="media"><img src="media/gondola-map.webp" width="398" height="517" alt="Map of the route from Kennedy to McCowan with new and existing stations" loading="lazy" class=fit></div><p>The route, with four added stations.</p></div>
+          </div>
+        </figure>
+        <p class="tags">SolidWorks, aerodynamic testing, client work</p>
+      </div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2023</span> <h3>Optimum, a study group app</h3> <span class="gist">Marketing plan for a student app</span></summary>
+      <div>
+        <p>A marketing plan for an app that matches students with study groups and tutors, for a course on markets and competitive strategy.</p>
+        <ul>
+          <li>Covered the product, pricing, app store launch and promotion.</li>
+          <li>Set a launch price of $8 a month, rising in steps once the app passed 60,000 users.</li>
+        </ul>
+        <p class="tags">Pricing, market strategy</p>
+      </div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2022</span> <h3>Accessible entrance for Sidney Smith Hall</h3> <span class="gist">A heated, covered ramp for a U of T building</span></summary>
+      <div>
+        <p>A redesign of the front entrance of a U of T building, so people with limited mobility can use it safely all year. I led the team.</p>
+        <ul>
+          <li>Proposed a covered concrete ramp with a sloped roof that sheds snow.</li>
+          <li>Rooftop solar panels power the lights and warm the water that heats the handrails.</li>
+          <li>Researched building and accessibility codes, modelled the ramp in AutoCAD and planned friction, load and heating tests.</li>
+          <li>Final score: 90%.</li>
+        </ul>
+        <p class="tags">AutoCAD, building codes, accessibility</p>
+      </div>
+    </details></li>
+    <li><details>
+      <summary><span class="when">2021 to 2022</span> <h3>How tires affect vehicle handling</h3> <span class="gist">High school physics research paper</span></summary>
+      <div>
+        <p>A 4,000-word physics research paper from high school on how tire speed and pressure change the forces on a car.</p>
+        <ul>
+          <li>Looked at lateral force, self-aligning torque, oversteer, understeer and critical speed.</li>
+          <li>Checked the findings with car simulations and Ackermann’s steering model.</li>
+        </ul>
+        <p class="tags">Vehicle dynamics, simulation</p>
+      </div>
+    </details></li>
+  </ol>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+  <h2 id="h-contact">Contact</h2>
+  <p>Email is the best way to reach me, about a role or about anything on this page.</p>
+  <p class="mail"><a href="mailto:thakorn.ptsw@gmail.com">thakorn.ptsw@gmail.com</a> <button id="copy" type="button">Copy email</button></p>
+  <footer>
+    <p class="links"><a href="https://github.com/jump-ptsw">GitHub</a> <a href="https://www.linkedin.com/in/jump-ptsw">LinkedIn</a> <a href="resume.pdf" data-resume>Resume</a></p>
+    <button id="theme" type="button">Use light pages</button>
+  </footer>
+  </div>
+</section>
+</main>
+<dialog id="resume" aria-labelledby="h-resume">
+  <div class="tools">
+    <h2 id="h-resume">Resume</h2>
+    <button id="zoom" type="button" aria-pressed="false">Zoom in</button>
+    <a class="btn" id="save" href="resume.pdf" download="Jump_Pratumsuwan_Resume.pdf">Download</a>
+    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+    <button id="shut" type="button">Close</button>
+  </div>
+  <div class="page" tabindex="0" role="region" aria-label="Resume page">
+    <img src="resume.webp" width="1870" height="2420" loading="lazy" alt="Jump Pratumsuwan’s one-page resume: skills, education, projects, and experience at Arcadis and Honda. The PDF has the text.">
+  </div>
+</dialog>
+<dialog id="view" aria-label="Larger picture"><button type="button">Close</button><img alt=""></dialog>
+<script src="script.js"></script>
+</body>
+</html>
