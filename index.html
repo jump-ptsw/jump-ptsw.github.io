@@ -33,7 +33,7 @@
     <h1 translate="no">Jump Pratumsuwan</h1>
     <div class="intro">
       <div>
-        <p class="lede">I try new things and see them through.</p>
+        <p class="lede">It took our rover five tries to find itself.</p>
         <p class="who">Mechanical engineering student passionate about robotics and embedded systems, co-founder of OpenFlow</p>
       </div>
       <p class="links">
@@ -60,8 +60,8 @@
     <div class="hello">
       <h2 id="h-about">About</h2>
       <div class="pal">
-        <svg viewBox="0 0 240 216" role="img" aria-label="Line drawing of the maze rover from the front">
-          <path d="M8 211h224" stroke="var(--line)" stroke-width="2"/>
+        <svg viewBox="0 0 460 216" role="img" aria-label="Line drawings of the maze rover, an autonomous mobile robot carrying a box, and the quadcopter">
+          <path d="M8 211h444" stroke="var(--line)" stroke-width="2"/>
           <path d="M106 48C84 40 60 46 45 70M134 48c22-8 46-2 61 22" class="n"/>
           <rect x="106" y="22" width="28" height="42" rx="2" class="f"/><path d="M113 22v-8h14v8M113 32h14" class="n"/>
           <rect x="36" y="70" width="18" height="38" rx="2" class="f"/><circle cx="45" cy="81" r="4.500" class="n"/><circle cx="45" cy="97" r="4.500" class="n"/><rect x="186" y="70" width="18" height="38" rx="2" class="f"/><circle cx="195" cy="81" r="4.500" class="n"/><circle cx="195" cy="97" r="4.500" class="n"/>
@@ -73,12 +73,23 @@
           <path d="M80 106V94h16v12M144 106V94h16v12" class="n"/>
           <rect x="100" y="177" width="40" height="10" class="f"/>
           <g><rect x="108" y="189" width="24" height="21" rx="1" class="w"/><path d="M100 182h-6v26h10M140 182h6v26h-10" fill="none" stroke="var(--soft)" stroke-width="5"/></g>
+          <!-- AMR -->
+          <circle cx="292" cy="200" r="11" class="f"/><circle cx="292" cy="200" r="4.4" class="n"/><circle cx="418" cy="200" r="11" class="f"/><circle cx="418" cy="200" r="4.4" class="n"/><circle cx="355" cy="196" r="15" class="f"/><circle cx="355" cy="196" r="6.0" class="n"/>
+          <rect x="268" y="162" width="174" height="34" rx="5" class="f"/><path d="M268 186h174M282 174h34" class="n"/><circle cx="404" cy="174" r="3" fill="var(--soft)"/><circle cx="416" cy="174" r="3" fill="var(--soft)"/>
+          <rect x="424" y="150" width="14" height="12" rx="2" class="f"/><path d="M424 156h14" class="n"/>
+          <rect x="284" y="154" width="126" height="8" rx="1" class="f"/>
+          <rect x="302" y="112" width="90" height="42" rx="1" class="w"/><path d="M347 112v16M312 145h18" stroke="var(--plate)" stroke-width="2"/>
+          <!-- Quadcopter -->
+          <path d="M333 48L289 42M377 48L421 42" stroke="var(--soft)" stroke-width="5"/>
+          <rect x="280" y="30" width="14" height="16" rx="2" class="f"/><rect x="416" y="30" width="14" height="16" rx="2" class="f"/><path d="M287 30v-6M423 30v-6M256 24h62M392 24h62M340 58l-9 19h-8M370 58l9 19h8" class="n"/>
+          <rect x="339" y="35" width="32" height="8" rx="1" class="w"/><rect x="331" y="43" width="48" height="15" rx="3" class="f"/><path d="M338 50h12" class="n"/>
+          <rect x="346" y="58" width="18" height="13" rx="2" class="f"/><circle cx="355" cy="64.500" r="3.500" class="n"/>
         </svg>
       </div>
     </div>
     <div>
       <p>I’m a final-year mechanical engineering student at the University of Toronto, with a minor in robotics and mechatronics. Most of my projects sit where the mechanical design, the wiring and the code have to work together: a rover that locates itself in a maze, a drone I wired and tuned, and a model that decides when an Arctic wind turbine should melt the ice off its blades.</p>
-      <p>I’ve spent a summer on warehouse robots at Honda in Bangkok and a full year at Arcadis in Toronto, designing mechanical systems for a Honda plant. Since November I’ve also been building OpenFlow, a startup for Thai businesses, with two co-founders. I grew up in Bangkok and work in both English and Thai.</p>
+      <p>I’ve spent a summer on AMRs (autonomous mobile robots) for Honda in Bangkok and a full year at Arcadis in Toronto, designing mechanical systems for a Honda plant. Since November I’ve also been building OpenFlow, a startup for Thai businesses, with two co-founders. I grew up in Bangkok and work in both English and Thai.</p>
       <p>I graduate in June 2027 and I’m looking for robotics, embedded and mechatronics roles in Canada and the US.</p>
     </div>
   </div>
@@ -131,6 +142,7 @@
       <li><b>Pure particle filter.</b> Measured every sensor’s exact position and matched the simulation to the real sonar range. This one worked, and we used it in the final trials.</li>
     </ol>
     <p class="tags">Python, Arduino Mega, C++, PID control, A* search, Bluetooth</p>
+    <p><a class="more" href="https://github.com/jump-ptsw/mie444-rover-localization">View the code</a></p>
     </div>
   </article>
 
@@ -142,21 +154,13 @@
     </figure>
     <div>
     <div class="top"><h3 id="deicing">Smart de-icing for Arctic wind turbines</h3><p class="when">Sept 2026 to present</p></div>
-    <p>Ice on a wind turbine costs power, but so does melting it. The turbine at U of T’s DREAM Lab turns its heaters on whenever it detects ice. Our team of four is designing a system that first works out whether heating will pay off. I work on the machine learning side.</p>
-    <p>Our proposed design uses <b>four Gaussian process regression models</b>. Each one learns from CFD runs and predicts one thing from wind speed and ice thickness:</p>
-    <dl class="areas">
-      <div><dt>Rotor power</dt><dd>How much power the turbine makes, with and without ice.</dd></div>
-      <div><dt>Ice load</dt><dd>How hard spin and wind try to pull the ice off.</dd></div>
-      <div><dt>Heat rise</dt><dd>How warm the ice gets where it meets the blade.</dd></div>
-      <div><dt>Heating speed</dt><dd>How quickly it gets there.</dd></div>
-    </dl>
+    <p>Ice costs a wind turbine power, but so does melting it. Our team of four is designing a system for U of T’s DREAM Lab that heats the blades only when it pays off. I work on the machine learning.</p>
     <ul>
-      <li><b>From models to decision:</b> with the air temperature added, the predictions show when the ice will shed. An energy equation then adds up a 10-minute window and says to heat only if that gains more than it uses.</li>
-      <li><b>Why Gaussian processes:</b> they suit small datasets, and we only plan about 30 CFD runs: 12 for airflow and 18 for heating. We’ll check them against a simpler quadratic fit before settling.</li>
-      <li><b>Why not let a model decide:</b> we compared this with a second pipeline, where a support vector machine learns when to heat. Ours needs less data, and each decision can be traced back to the physics.</li>
-      <li><b>Where it stands:</b> both pipelines have been tested on data from a simple physics model. Next come the real CFD runs, set in the conditions of Cambridge Bay, Nunavut.</li>
+      <li><b>Predict:</b> four Gaussian process models, to be trained on about 30 CFD runs, estimate rotor power, ice load, heat rise and heating speed from the wind and ice thickness.</li>
+      <li><b>Decide:</b> an energy equation adds up the next 10 minutes and turns the heaters on only if that gains more than it uses.</li>
+      <li><b>Status:</b> tested on data from a simple physics model. The CFD runs, set in Cambridge Bay, Nunavut, come next.</li>
     </ul>
-    <p class="tags">Python, Gaussian process regression, support vector machines, ANSYS CFD</p>
+    <p class="tags">Python, Gaussian process regression, ANSYS CFD</p>
     </div>
   </article>
 
@@ -252,16 +256,16 @@
 
   <article id="honda">
     <div class="top"><h3>Mechanical Design Engineer Intern, Honda</h3><p class="when">May to Aug 2024, Bangkok</p></div>
-    <p>Autonomous mobile robots for moving parts around a warehouse.</p>
+    <p>AMRs (autonomous mobile robots) that move parts around a warehouse.</p>
     <ul>
-      <li>Simulated the robots in SolidWorks and presented the results, with prototypes, to Honda’s board, which approved the project.</li>
-      <li>Co-managed the US$500K rollout. Parts delivery got 10% faster and labour cost fell 8.5%.</li>
-      <li>Helped train the robots’ obstacle detection model by collecting speed data and client constraints, and assisted the lead engineer on related tasks.</li>
-      <li>Designed and 3D printed LiDAR mounts and camera brackets.</li>
+      <li>Simulated the AMRs in SolidWorks and presented the results, with prototypes, to Honda’s board, which approved the project.</li>
+      <li>Co-managed the US$500K AMR rollout. Parts delivery got 10% faster and labour cost fell 8.5%.</li>
+      <li>Helped train the AMRs’ obstacle detection model by collecting speed data and client constraints, and assisted the lead engineer on related tasks.</li>
+      <li>Designed and 3D printed LiDAR mounts and camera brackets for the AMRs.</li>
     </ul>
     <figure class="gallery tall" aria-label="Honda pictures">
       <div class="strip" tabindex="0">
-        <div class="slide"><div class="media"><img src="media/honda-warehouse.webp" width="1280" height="720" alt="3D model of a warehouse floor with racks, workstations and red vehicles moving parts" loading="lazy"></div><p>The warehouse model used for the simulation. Vehicles are in red.</p></div>
+        <div class="slide"><div class="media"><img src="media/honda-warehouse.webp" width="1280" height="720" alt="3D model of a warehouse floor with racks, workstations and red AMRs moving parts" loading="lazy"></div><p>The warehouse model used for the simulation. AMRs are in red.</p></div>
         <div class="slide"><div class="media"><img src="media/honda-team.webp" width="800" height="533" alt="Jump with three others at the Honda Trading reception desk" loading="lazy"></div><p>At the Honda Trading office in Bangkok.</p></div>
       </div>
     </figure>
