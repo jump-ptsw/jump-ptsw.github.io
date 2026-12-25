@@ -40,12 +40,13 @@
         <a href="resume.pdf" data-resume>Resume</a>
         <a href="https://github.com/jump-ptsw">GitHub</a>
         <a href="https://www.linkedin.com/in/jump-ptsw">LinkedIn</a>
+        <button class="switch" type="button" data-theme><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bulb" d="M9 17.5c0-2-3.5-3.6-3.500-8a6.500 6.500 0 0 1 13 0c0 4.400-3.500 6-3.500 8z"/><path d="M9.500 21h5"/></svg></button>
       </p>
     </div>
     <figure class="demo">
       <canvas id="maze" role="img" aria-label="A simulated rover lighting its way through a maze. Scattered dots, its guesses about where it is, collapse onto the rover as it measures the walls."></canvas>
       <figcaption>
-        <span id="status" aria-live="polite">A lost rover working out where it is.</span>
+        <span><span id="status" aria-live="polite">A lost rover working out where it is.</span> <span class="hint">Pick a spot in the maze to drop it there.</span></span>
         <button id="again" type="button">Stop</button>
       </figcaption>
     </figure>
@@ -56,7 +57,24 @@
 
 <section id="about" aria-labelledby="h-about">
   <div class="wrap about">
-    <h2 id="h-about">About</h2>
+    <div class="hello">
+      <h2 id="h-about">About</h2>
+      <button class="pal" type="button" aria-label="Drawing of the maze rover. Press to get its attention.">
+        <svg viewBox="0 0 240 216" aria-hidden="true">
+          <path d="M8 211h224" stroke="var(--line)" stroke-width="2"/>
+          <path d="M106 48C84 40 60 46 45 70M134 48c22-8 46-2 61 22" class="n"/>
+          <rect x="106" y="22" width="28" height="42" rx="2" class="f"/><path d="M113 22v-8h14v8M113 32h14" class="n"/>
+          <rect x="36" y="70" width="18" height="38" rx="2" class="f"/><circle cx="45" cy="81" r="4.500" class="n"/><circle cx="45" cy="97" r="4.500" class="n"/><rect x="186" y="70" width="18" height="38" rx="2" class="f"/><circle cx="195" cy="81" r="4.500" class="n"/><circle cx="195" cy="97" r="4.500" class="n"/>
+          <path d="M66 112v28M174 112v28M66 146v26M174 146v26" stroke="var(--soft)" stroke-width="6"/>
+          <rect x="86" y="118" width="68" height="20" rx="2" class="f"/><path d="M94 125h22M94 131h12M128 128h18" class="n"/>
+          <g transform="translate(40 186)"><circle r="23" class="f"/><circle r="17.500" fill="none" stroke="var(--soft)" stroke-width="6" stroke-dasharray="10.200 3.540"/><circle r="8" class="f"/><circle r="2" fill="var(--soft)"/></g><g transform="translate(200 186)"><circle r="23" class="f"/><circle r="17.500" fill="none" stroke="var(--soft)" stroke-width="6" stroke-dasharray="10.200 3.540"/><circle r="8" class="f"/><circle r="2" fill="var(--soft)"/></g>
+          <rect x="28" y="106" width="184" height="7" rx="1" class="w"/><rect x="28" y="139" width="184" height="7" rx="1" class="w"/><rect x="50" y="170" width="140" height="7" rx="1" class="w"/>
+          <rect x="78" y="64" width="84" height="42" rx="4" class="f"/><clipPath id="e101"><circle cx="101" cy="85" r="12"/></clipPath><circle cx="101" cy="85" r="12" fill="#fff"/><g clip-path="url(#e101)"><g class="pupil"><circle cx="101" cy="88" r="5.500" fill="#071230"/></g><rect class="lid" x="87" y="60" width="28" height="24" fill="var(--plate)"/></g><circle cx="101" cy="85" r="12" class="n"/><path class="lid" d="M89 84h24" stroke="var(--ink)" stroke-width="2.500"/><clipPath id="e139"><circle cx="139" cy="85" r="12"/></clipPath><circle cx="139" cy="85" r="12" fill="#fff"/><g clip-path="url(#e139)"><g class="pupil"><circle cx="139" cy="88" r="5.500" fill="#071230"/></g><rect class="lid" x="125" y="60" width="28" height="24" fill="var(--plate)"/></g><circle cx="139" cy="85" r="12" class="n"/><path class="lid" d="M127 84h24" stroke="var(--ink)" stroke-width="2.500"/>
+          <rect x="100" y="177" width="40" height="10" class="f"/>
+          <g class="grip"><rect x="108" y="189" width="24" height="21" rx="1" class="w"/><path d="M100 182h-6v26h10M140 182h6v26h-10" fill="none" stroke="var(--soft)" stroke-width="5"/></g>
+        </svg>
+      </button>
+    </div>
     <div>
       <p>I’m a final-year mechanical engineering student at the University of Toronto, with a minor in robotics and mechatronics. Most of my projects sit where the mechanical design, the wiring and the code have to work together: a rover that locates itself in a maze, a drone I wired and tuned, and a model that decides when an Arctic wind turbine should melt the ice off its blades.</p>
       <p>I’ve spent a summer on warehouse robots at Honda in Bangkok and a full year at Arcadis in Toronto, designing mechanical systems for a Honda plant. Since November I’ve also been building OpenFlow, a startup for Thai businesses, with two co-founders. I grew up in Bangkok and work in both English and Thai.</p>
@@ -434,7 +452,7 @@
   <p class="mail"><a href="mailto:thakorn.ptsw@gmail.com">thakorn.ptsw@gmail.com</a> <button id="copy" type="button">Copy email</button></p>
   <footer>
     <p class="links"><a href="https://github.com/jump-ptsw">GitHub</a> <a href="https://www.linkedin.com/in/jump-ptsw">LinkedIn</a> <a href="resume.pdf" data-resume>Resume</a></p>
-    <button id="theme" type="button">Use light pages</button>
+    <button id="theme" type="button" data-theme>Use light pages</button>
   </footer>
   </div>
 </section>

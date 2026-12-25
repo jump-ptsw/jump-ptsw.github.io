@@ -4,14 +4,36 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Dark is the site's own look. The button switches the whole page. */
 const label = () => {
   const day = root.dataset.look === 'light';
-  $('theme').textContent = day ? 'Use dark pages' : 'Use light pages';
+  const words = day ? 'Use dark pages' : 'Use light pages';
+  $('theme').textContent = words;
+  const top = document.querySelector('.switch'); top.setAttribute('aria-label', words); top.title = words;
   document.querySelector('meta[name=theme-color]').content = day ? '#ffffff' : '#000000';
 };
-$('theme').onclick = () => {
+const flip = () => {
   root.dataset.look = root.dataset.look === 'light' ? 'dark' : 'light';
   try { localStorage.setItem('look', root.dataset.look); } catch (e) {}
   label(); draw();
 };
+for (const b of document.querySelectorAll('[data-theme]')) b.onclick = async () => {
+  if (still || !document.startViewTransition) return flip();
+  const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add('wipe');
+  const t = document.startViewTransition(flip);
+  t.finished.finally(() => root.classList.remove('wipe'));
+  try { await t.ready; } catch (e) { return; }
+  root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+    { duration: 650, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+};
+
+/* The cursor's light, for the dividing lines. */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  let mx = 0, my = 0, due = 0;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    due ||= requestAnimationFrame(() => { due = 0; root.style.setProperty('--mx', mx + 'px'); root.style.setProperty('--my', my + 'px'); });
+  }, { passive: true });
+}
 label();
 
 /* Resume window. Without script, the links simply open the PDF. */
@@ -79,13 +101,35 @@ for (const g of document.querySelectorAll('.gallery')) {
 
 /* Click a picture to see it larger. */
 const view = $('view');
+let from = null;
 document.addEventListener('click', e => {
   const pic = e.target.closest('.certs button')?.querySelector('img') || (e.target.matches('.gallery img') && e.target);
   if (!pic || !view.showModal) return;
   const big = view.querySelector('img');
-  big.src = pic.src; big.alt = pic.alt; view.showModal();
+  big.src = pic.src; big.alt = pic.alt; from = pic;
+  grow(pic, big, () => view.showModal());
 });
-view.addEventListener('click', e => { if (e.target === view || e.target.closest('button')) view.close(); });
+view.addEventListener('click', e => { if (e.target === view || e.target.closest('button')) grow(view.querySelector('img'), from, () => view.close()); });
+async function grow(a, b, change) {       // the same picture moves from a to b
+  if (still || !document.startViewTransition) return change();
+  a.style.viewTransitionName = 'pic';
+  const t = document.startViewTransition(async () => {
+    a.style.viewTransitionName = ''; change(); b.style.viewTransitionName = 'pic';
+    try { await b.decode(); } catch (e) {}
+  });
+  try { await t.finished; } finally { b.style.viewTransitionName = ''; }
+}
+
+/* The rover mascot glances at the cursor, and looks up when pressed. */
+const pal = document.querySelector('.pal'), pupils = pal.querySelectorAll('.pupil');
+if (!still) addEventListener('pointermove', e => {
+  const r = pal.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .4), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 4;
+  for (const p of pupils) p.style.transform = `translate(${dx / d * k}px,${Math.max(-1, dy / d * k)}px)`;
+}, { passive: true });
+let calm = 0;
+pal.onclick = () => { pal.classList.add('up'); clearTimeout(calm); calm = setTimeout(() => pal.classList.remove('up'), 1400); };
 
 /* Copy email */
 $('copy').onclick = async e => {
@@ -196,8 +240,14 @@ const CELLS = [...Array(W * H).keys()].filter(c => open(c % W + .5, (c / W | 0) 
 const ROUTES = CELLS.flatMap(a => CELLS.map(b => route(a, b))).filter(p => p.length > 7);
 
 let bot, ps, moves, frame = 0, clock = 0, running = false;
-function reset() {
-  const path = ROUTES[Math.random() * ROUTES.length | 0], from = path[0];
+let over = -1;                            // the open cell under the cursor
+function reset(cell) {                    // cell: where a visitor dropped the rover
+  let all = ROUTES;
+  if (cell != null) {
+    const mine = CELLS.map(c => route(cell, c)), top = Math.max(...mine.map(p => p.length));
+    all = mine.filter(p => p.length >= Math.min(8, top));
+  }
+  const path = all[Math.random() * all.length | 0], from = path[0];
   let a = (Math.random() * 4 | 0) * Math.PI / 2;
   bot = { x: from % W + .5, y: (from / W | 0) + .5, a };
   ps = Array.from({ length: N }, free);
@@ -263,6 +313,10 @@ function draw() {
   cx.fillStyle = ink.dot;
   const q = Math.max(.035, 2 / s);
   for (const p of ps) if (open(p.x, p.y)) cx.fillRect(p.x - q / 2, p.y - q / 2, q, q);
+  if (over >= 0) {
+    cx.strokeStyle = ink.dot; cx.lineWidth = Math.max(.02, 2 / s);
+    cx.beginPath(); cx.arc(over % W + .5, (over / W | 0) + .5, .3, 0, 7); cx.stroke();
+  }
   cx.fillStyle = ink.bot; cx.beginPath(); cx.arc(bot.x, bot.y, .17, 0, 7); cx.fill();
   cx.strokeStyle = ink.nose; cx.lineWidth = .05;
   cx.beginPath(); cx.moveTo(bot.x, bot.y); cx.lineTo(bot.x + Math.cos(bot.a) * .16, bot.y + Math.sin(bot.a) * .16); cx.stroke();
@@ -275,8 +329,8 @@ function finish() {
   const cm = Math.max(1, Math.round(Math.hypot(m('x') - bot.x, m('y') - bot.y) * CELL));
   $('status').textContent = `Found itself, to within ${cm}\u00a0cm.`;
 }
-function run() {
-  cancelAnimationFrame(frame); reset();
+function run(cell) {
+  cancelAnimationFrame(frame); reset(cell);
   running = true; $('again').textContent = 'Stop';
   $('status').textContent = 'A lost rover working out where it is.';
   if (still) { while (step()); draw(); finish(); return; }
@@ -295,5 +349,17 @@ function stop() {
   $('status').textContent = 'Stopped before it was sure.';
 }
 $('again').onclick = () => running ? stop() : run();
+/* Pick up the rover and drop it in any open cell. */
+const cellAt = e => {
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+  return open(x, y) ? (x | 0) + (y | 0) * W : -1;
+};
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const c = cellAt(e); if (c === over) return;
+  over = c; cv.classList.toggle('can', c >= 0); if (!running) draw();
+});
+cv.addEventListener('pointerleave', () => { over = -1; if (!running) draw(); });
+cv.addEventListener('click', e => { const c = cellAt(e); if (c >= 0) run(c); });
 run();
 const mazeSize = new ResizeObserver(draw); mazeSize.observe(cv);
