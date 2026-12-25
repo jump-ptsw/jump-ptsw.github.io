@@ -59,8 +59,8 @@
   <div class="wrap about">
     <div class="hello">
       <h2 id="h-about">About</h2>
-      <button class="pal" type="button" aria-label="Drawing of the maze rover. Press to get its attention.">
-        <svg viewBox="0 0 240 216" aria-hidden="true">
+      <div class="pal">
+        <svg viewBox="0 0 240 216" role="img" aria-label="Line drawing of the maze rover from the front">
           <path d="M8 211h224" stroke="var(--line)" stroke-width="2"/>
           <path d="M106 48C84 40 60 46 45 70M134 48c22-8 46-2 61 22" class="n"/>
           <rect x="106" y="22" width="28" height="42" rx="2" class="f"/><path d="M113 22v-8h14v8M113 32h14" class="n"/>
@@ -69,11 +69,12 @@
           <rect x="86" y="118" width="68" height="20" rx="2" class="f"/><path d="M94 125h22M94 131h12M128 128h18" class="n"/>
           <g transform="translate(40 186)"><circle r="23" class="f"/><circle r="17.500" fill="none" stroke="var(--soft)" stroke-width="6" stroke-dasharray="10.200 3.540"/><circle r="8" class="f"/><circle r="2" fill="var(--soft)"/></g><g transform="translate(200 186)"><circle r="23" class="f"/><circle r="17.500" fill="none" stroke="var(--soft)" stroke-width="6" stroke-dasharray="10.200 3.540"/><circle r="8" class="f"/><circle r="2" fill="var(--soft)"/></g>
           <rect x="28" y="106" width="184" height="7" rx="1" class="w"/><rect x="28" y="139" width="184" height="7" rx="1" class="w"/><rect x="50" y="170" width="140" height="7" rx="1" class="w"/>
-          <rect x="78" y="64" width="84" height="42" rx="4" class="f"/><clipPath id="e101"><circle cx="101" cy="85" r="12"/></clipPath><circle cx="101" cy="85" r="12" fill="#fff"/><g clip-path="url(#e101)"><g class="pupil"><circle cx="101" cy="88" r="5.500" fill="#071230"/></g><rect class="lid" x="87" y="60" width="28" height="24" fill="var(--plate)"/></g><circle cx="101" cy="85" r="12" class="n"/><path class="lid" d="M89 84h24" stroke="var(--ink)" stroke-width="2.500"/><clipPath id="e139"><circle cx="139" cy="85" r="12"/></clipPath><circle cx="139" cy="85" r="12" fill="#fff"/><g clip-path="url(#e139)"><g class="pupil"><circle cx="139" cy="88" r="5.500" fill="#071230"/></g><rect class="lid" x="125" y="60" width="28" height="24" fill="var(--plate)"/></g><circle cx="139" cy="85" r="12" class="n"/><path class="lid" d="M127 84h24" stroke="var(--ink)" stroke-width="2.500"/>
+          <rect x="108" y="66" width="24" height="40" rx="2" class="f"/><circle cx="120" cy="77" r="5.500" class="n"/><circle cx="120" cy="95" r="5.500" class="n"/>
+          <path d="M80 106V94h16v12M144 106V94h16v12" class="n"/>
           <rect x="100" y="177" width="40" height="10" class="f"/>
-          <g class="grip"><rect x="108" y="189" width="24" height="21" rx="1" class="w"/><path d="M100 182h-6v26h10M140 182h6v26h-10" fill="none" stroke="var(--soft)" stroke-width="5"/></g>
+          <g><rect x="108" y="189" width="24" height="21" rx="1" class="w"/><path d="M100 182h-6v26h10M140 182h6v26h-10" fill="none" stroke="var(--soft)" stroke-width="5"/></g>
         </svg>
-      </button>
+      </div>
     </div>
     <div>
       <p>I’m a final-year mechanical engineering student at the University of Toronto, with a minor in robotics and mechatronics. Most of my projects sit where the mechanical design, the wiring and the code have to work together: a rover that locates itself in a maze, a drone I wired and tuned, and a model that decides when an Arctic wind turbine should melt the ice off its blades.</p>

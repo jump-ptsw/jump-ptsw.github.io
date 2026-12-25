@@ -70,17 +70,12 @@ li{margin-top:6px}
 li::marker{color:var(--soft)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 48px}
 .about p+p{margin-top:18px}
-/* The rover mascot: it follows the cursor without much interest. Press it and it looks up. */
-.pal{display:block;width:min(100%,240px);padding:0;border:0;background:none;color:inherit}
-.pal:hover{box-shadow:none}
+/* Line drawing of the rover */
+.pal{width:min(100%,240px)}
 .pal svg{display:block;width:100%;height:auto}
 .pal .f{fill:var(--plate);stroke:var(--soft);stroke-width:2}
 .pal .n{fill:none;stroke:var(--soft);stroke-width:2}
 .pal .w{fill:#c2a071}
-.pupil{transition:transform .35s var(--ease)}
-.lid,.grip{transition:transform .5s var(--ease)}
-.pal.up .lid{transform:translateY(-7px)}
-.pal.up .grip{transform:translateY(-4px)}
 
 /* Pictures: a navy plate, lit from behind on hover */
 .media{position:relative;aspect-ratio:16/9;background:var(--pane);border-radius:6px;overflow:hidden}
@@ -249,5 +244,5 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:400px){.tabs{gap:3px}.tabs a{font-size:12.5px}}
 @media(min-width:901px) and (max-height:640px){.rail{top:84px}.rail li{height:78px}}
-@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}html{scroll-behavior:auto}.lamp{transition:opacity .3s!important}.archive details::details-content{transition:none}.lid,.grip,.pupil{transition:none}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}html{scroll-behavior:auto}.lamp{transition:opacity .3s!important}.archive details::details-content{transition:none}}
 @media print{nav,.demo,button,.gallery,.film,.rail{display:none}:root,:root[data-look],#experience{--bg:#fff;--ink:#000;--soft:#333;background:#fff!important;color:#000}.roles h3{color:#000!important}.exp,.project{display:block}}

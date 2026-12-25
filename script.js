@@ -120,17 +120,6 @@ async function grow(a, b, change) {       // the same picture moves from a to b
   try { await t.finished; } finally { b.style.viewTransitionName = ''; }
 }
 
-/* The rover mascot glances at the cursor, and looks up when pressed. */
-const pal = document.querySelector('.pal'), pupils = pal.querySelectorAll('.pupil');
-if (!still) addEventListener('pointermove', e => {
-  const r = pal.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return;
-  const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .4), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 4;
-  for (const p of pupils) p.style.transform = `translate(${dx / d * k}px,${Math.max(-1, dy / d * k)}px)`;
-}, { passive: true });
-let calm = 0;
-pal.onclick = () => { pal.classList.add('up'); clearTimeout(calm); calm = setTimeout(() => pal.classList.remove('up'), 1400); };
-
 /* Copy email */
 $('copy').onclick = async e => {
   const b = e.currentTarget;
