@@ -53,6 +53,7 @@ h1{font-size:clamp(35px,8vw,92px);font-stretch:125%;font-weight:700;letter-spaci
 @media(min-width:901px){#top .wrap{position:relative}.links .switch{position:absolute;top:22px;right:24px}}
 .switch .bulb{transition:fill .3s}
 :root[data-look=light] .switch .bulb{fill:#ffd84d}
+@media(min-width:901px){.intro{flex-wrap:nowrap}.intro .links{flex:none}.who{font-size:16px}}
 .demo{margin-top:28px}
 .hint{display:block}
 #maze.can{cursor:pointer}
